@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBERDECK — Climb the Ashen Spire</title>
+<meta name="description" content="A roguelike deckbuilder: draft cards, read enemy intents, and climb the Ashen Spire to face the Warden.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f08a1e' d='M12 2c2 4 6 6 6 11a6 6 0 1 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3 0-5 0-7z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage-wrap">
+  <div id="stage">
+    <div id="backdrop" aria-hidden="true">
+      <svg id="mountains" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1b1035"/><stop offset=".45" stop-color="#3a1440"/>
+            <stop offset=".75" stop-color="#7a2436"/><stop offset="1" stop-color="#c8552e"/>
+          </linearGradient>
+          <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffe9b0"/><stop offset=".55" stop-color="#ffb35c"/>
+            <stop offset="1" stop-color="#ff7a3c" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1280" height="720" fill="url(#sky)"/>
+        <circle cx="640" cy="330" r="230" fill="url(#sun)"/>
+        <circle cx="640" cy="330" r="86" fill="#ffd98a"/>
+        <path d="M0 470 L180 330 L330 450 L500 300 L640 440 L820 290 L990 450 L1130 340 L1280 460 L1280 720 L0 720Z" fill="#2a1638" opacity=".85"/>
+        <path d="M0 560 L220 440 L430 545 L640 420 L880 550 L1080 450 L1280 555 L1280 720 L0 720Z" fill="#1c0f2b"/>
+        <path d="M560 720 L620 380 L640 300 L660 380 L720 720Z" fill="#12081f"/>
+        <rect x="628" y="262" width="24" height="46" rx="4" fill="#12081f"/>
+        <circle cx="640" cy="252" r="13" fill="#ffb35c"/>
+        <path d="M0 640 Q320 590 640 632 T1280 628 L1280 720 L0 720Z" fill="#0d0618"/>
+      </svg>
+      <canvas id="embers" width="1280" height="720"></canvas>
+    </div>
+    <header id="hud"></header>
+    <main id="screen"></main>
+    <div id="fx-layer" aria-hidden="true"></div>
+    <div id="overlay"></div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
